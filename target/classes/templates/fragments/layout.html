@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title th:text="${title} ?: 'Hostel Management System'">Hostel Management System</title>
+    <link rel="stylesheet" href="/webjars/bootstrap/5.3.3/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/webjars/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand" href="/">🏠 Hostel</a>
+        <div>
+            <a class="nav-link d-inline text-white" href="/students">Students</a>
+            <a class="nav-link d-inline text-white" href="/rooms">Rooms</a>
+            <a class="nav-link d-inline text-white" href="/allocations">Allocations</a>
+            <a class="nav-link d-inline text-white" href="/payments">Payments</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Define a fragment to accept page content -->
+<main th:fragment="layout(content)">
+    <div class="container mb-5" th:replace="${content}"></div>
+</main>
+
+<script src="/webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

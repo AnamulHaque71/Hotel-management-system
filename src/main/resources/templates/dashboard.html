@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" href="/webjars/bootstrap/5.3.3/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/webjars/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand" href="/">🏠 Hostel</a>
+        <div >
+            <a class="nav-link d-inline text-white me-3" href="/students">Students</a>
+            <a class="nav-link d-inline text-white me-3" href="/rooms">Rooms</a>
+            <a class="nav-link d-inline text-white me-3" href="/allocations">Allocations</a>
+            <a class="nav-link d-inline text-white me-3" href="/payments">Payments</a>
+        </div>
+    </div>
+</nav>
+<div class="row g-3 container">
+    <div class="col-md-3">
+        <div class="card text-bg-primary">
+            <div class="card-body">
+                <h6>Students</h6>
+                <h2 th:text="${studentCount}">0</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-bg-success">
+            <div class="card-body">
+                <h6>Rooms</h6>
+                <h2 th:text="${roomCount}">0</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-bg-warning">
+            <div class="card-body">
+                <h6>Active Allocations</h6>
+                <h2 th:text="${activeAllocations}">0</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-bg-info">
+            <div class="card-body">
+                <h6>Revenue (This Month)</h6>
+                <h2><span th:text="${#numbers.formatDecimal(monthlyRevenue, 0, 'COMMA', 2, 'POINT')}">0</span> ৳</h2>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

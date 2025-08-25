@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" href="/webjars/bootstrap/5.3.3/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/webjars/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand" href="/">🏠 Hostel</a>
+        <div >
+            <a class="nav-link d-inline text-white me-3" href="/students">Students</a>
+            <a class="nav-link d-inline text-white me-3" href="/rooms">Rooms</a>
+            <a class="nav-link d-inline text-white me-3" href="/allocations">Allocations</a>
+            <a class="nav-link d-inline text-white me-3" href="/payments">Payments</a>
+        </div>
+    </div>
+</nav>
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>Students</h3>
+        <a href="/students/new" class="btn btn-primary"><i class="fa fa-plus"></i> Add Student</a>
+    </div>
+    <table class="table table-striped">
+        <thead><tr>
+            <th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Join Date</th><th>Actions</th>
+        </tr></thead>
+        <tbody>
+        <tr th:each="s : ${students}">
+            <td th:text="${s.id}"></td>
+            <td th:text="${s.firstName + ' ' + s.lastName}"></td>
+            <td th:text="${s.email}"></td>
+            <td th:text="${s.phone}"></td>
+            <td th:text="${s.joinDate}"></td>
+            <td>
+                <a th:href="@{'/students/' + ${s.id} + '/edit'}" class="btn btn-sm btn-warning">Edit</a>
+                <form th:action="@{'/students/' + ${s.id} + '/delete'}" method="post" class="d-inline">
+                    <button class="btn btn-sm btn-danger" onclick="return confirm('Delete student?')">Delete</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" href="/webjars/bootstrap/5.3.3/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/webjars/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand" href="/">🏠 Hostel</a>
+        <div >
+            <a class="nav-link d-inline text-white me-3" href="/students">Students</a>
+            <a class="nav-link d-inline text-white me-3" href="/rooms">Rooms</a>
+            <a class="nav-link d-inline text-white me-3" href="/allocations">Allocations</a>
+            <a class="nav-link d-inline text-white me-3" href="/payments">Payments</a>
+        </div>
+    </div>
+</nav>
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>Allocations</h3>
+        <a href="/allocations/new" class="btn btn-primary"><i class="fa fa-plus"></i> New Allocation</a>
+    </div>
+    <table class="table table-striped">
+        <thead>
+        <tr><th>ID</th><th>Student</th><th>Room</th><th>Start</th><th>End</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="a : ${allocations}">
+            <td th:text="${a.id}"></td>
+            <td th:text="${a.student.firstName + ' ' + a.student.lastName}"></td>
+            <td th:text="${a.room.roomNumber}"></td>
+            <td th:text="${a.startDate}"></td>
+            <td th:text="${a.endDate} ?: '-'"></td>
+            <td>
+                <form th:if="${a.endDate} == null" th:action="@{'/allocations/' + ${a.id} + '/checkout'}" method="post" class="d-inline">
+                    <button class="btn btn-sm btn-success">Checkout</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>
